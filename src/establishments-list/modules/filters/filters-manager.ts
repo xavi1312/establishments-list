@@ -1,6 +1,5 @@
-import type { Checker } from '../../types/checker.ts'
-import { FilterModule } from './filter.ts'
 import { mediator } from '../../mediator/establishments-mediator'
+import { FilterModule } from './filter.ts'
 
 type Options = {
 	type: 'any' | 'every'
@@ -34,6 +33,4 @@ export class FiltersManager {
 		}
 		return (el: HTMLElement) => checks.some((check) => check(el))
 	}
-
-	// Método onChange eliminado - ahora usa mediator directamente
 }

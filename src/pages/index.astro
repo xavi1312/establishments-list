@@ -13,16 +13,18 @@ import Filters from '../components/filters/filters.astro'
 	import { SortModule } from '../establishments-list/modules/sort/sort-module'
 
 	new EstablishmentsList('#list', '.establishment-card', {
-	uuid: '123',
-	api: 'https://api.example.com',
-	modules: {
-		availability: new AvailabilityModuleExample(),
-		filters: [
-			new CheckboxFilterModule('.js-destination-checkbox'),
-			new RangeFilterModule('.js-price-range'),
-		],
-		sort: new SortModule('#sort'),
-	},
+		api: {
+			uuid: '123',
+			baseUrl: 'https://api.example.com',
+		},
+		modules: {
+			availability: new AvailabilityModuleExample(),
+			filters: [
+				new CheckboxFilterModule('.js-destination-checkbox'),
+				new RangeFilterModule('.js-price-range'),
+			],
+			sort: new SortModule('#sort'),
+		},
 })
 </script>
 

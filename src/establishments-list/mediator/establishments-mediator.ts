@@ -1,5 +1,6 @@
 import { EventEmitter } from '../events/event-emitter'
 import type { Checker } from '../types/checker'
+import type { EstablishmentsEvents } from '../events/event-types'
 
 export class EstablishmentsMediator extends EventEmitter {
   private static instance: EstablishmentsMediator
@@ -26,7 +27,7 @@ export class EstablishmentsMediator extends EventEmitter {
   }
 
   // Eventos de datos de reserva
-  notifyBookingDataChanged(bookingData: any): void {
+  notifyBookingDataChanged(bookingData: EstablishmentsEvents['booking-data:changed'][0]): void {
     this.emit('booking-data:changed', bookingData)
   }
 

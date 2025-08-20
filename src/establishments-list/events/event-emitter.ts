@@ -1,26 +1,26 @@
-type EventCallback = (...args: any[]) => void
+import type { EstablishmentsEvents, EventCallback } from './event-types'
 
 export class EventEmitter {
-  private events: Map<string, EventCallback[]> = new Map()
+  private events: Map<string, EventCallback<any>[]> = new Map()
 
-  on(event: string, callback: EventCallback): void {
+  on<T extends keyof EstablishmentsEvents>(event: T, callback: EventCallback<T>): void {
     if (!this.events.has(event)) {
       this.events.set(event, [])
     }
-    this.events.get(event)!.push(callback)
+    this.events.get(event)!.push(callback as EventCallback<any>)
   }
 
-  off(event: string, callback: EventCallback): void {
+  off<T extends keyof EstablishmentsEvents>(event: T, callback: EventCallback<T>): void {
     const callbacks = this.events.get(event)
     if (callbacks) {
-      const index = callbacks.indexOf(callback)
+      const index = callbacks.indexOf(callback as EventCallback<any>)
       if (index > -1) {
         callbacks.splice(index, 1)
       }
     }
   }
 
-  emit(event: string, ...args: any[]): void {
+  emit<T extends keyof EstablishmentsEvents>(event: T, ...args: EstablishmentsEvents[T]): void {
     const callbacks = this.events.get(event)
     if (callbacks) {
       callbacks.forEach(callback => callback(...args))

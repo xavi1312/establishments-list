@@ -9,9 +9,10 @@ import type { Checker } from './types/checker.ts'
 import { mediator } from './mediator/establishments-mediator'
 
 interface Options {
-	uuid: string
-	api: string    
-
+	api: {
+		uuid: string
+		baseUrl: string
+	}
 	modules: {
 		availability: AvailabilityModule
 		filters: FilterModule[]
@@ -42,7 +43,7 @@ export class EstablishmentsList {
 			...this.$list.querySelectorAll(establishments),
 		] as HTMLElement[]
 
-		const service = new AvailabilityService(options.api, options.uuid)
+		const service = new AvailabilityService(options.api.baseUrl, options.api.uuid)
 		this.$establishments = $establishments.map(
 			(establishment) => new Establishment(establishment, service),
 		)
