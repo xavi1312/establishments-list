@@ -1,0 +1,42 @@
+---
+import type { Establishment } from '../types/Establishment.ts'
+
+interface Props {
+	establishment: Establishment
+}
+
+const { establishment } = Astro.props
+
+const categories = [establishment.location]
+---
+
+<article
+	data-id={establishment.id}
+	data-price={establishment.price}
+	data-rate={establishment.rate}
+	data-location={establishment.location}
+	data-name={establishment.name}
+	data-available={establishment.available}
+	class="establishment-card"
+	data-categories={JSON.stringify(categories)}
+>
+	<div class="establishment-card__content">
+		<h2>{establishment.name}</h2>
+		<p>{establishment.location}</p>
+		<p>{establishment.price}€</p>
+		<p>{establishment.rate}</p>
+
+		<a href="#" data-book-link>Book</a>
+	</div>
+</article>
+
+<style scoped>
+	.establishment-card {
+		width: 100%;
+	}
+	
+	.establishment-card__content {
+		border: 1px solid #1c1818;
+		padding: 1rem;
+	}
+</style>

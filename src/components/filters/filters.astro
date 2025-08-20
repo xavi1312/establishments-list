@@ -1,0 +1,28 @@
+---
+const LOCATIONS = ['Paris', 'Madrid']
+---
+
+<div class="filter" id="locations">
+  <h2>Locations</h2>
+  {LOCATIONS.map((location) => (
+    <div class="filter-item">
+      <input type="checkbox" id={location} value={location} class="js-destination-checkbox" />
+      <label for={location}>{location}</label>
+    </div>
+  ))}
+</div>
+
+<div class="filter js-price-range">
+  <h2>Price</h2>
+
+  <label for="min-price">Min</label>
+  <input type="number" id="min-price" min="0" max="1000" name="min-price" />
+  <label for="max-price">Max</label>
+  <input type="number" id="max-price" min="0" max="1000" name="max-price" />
+</div>
+
+<style>
+  .filter-item {
+    display: flex;
+  }
+</style>

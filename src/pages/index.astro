@@ -1,11 +1,63 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import EstablishmentCard from '../components/EstablishmentCard.astro'
+import Layout from '../layouts/Layout.astro'
+import { ESTABLISHMENTS } from '../constants/establishments.ts'
+import Filters from '../components/filters/filters.astro'
 ---
 
+<script>
+	import { AvailabilityModuleExample } from '../establishments-list/modules/availability'
+	import { EstablishmentsList } from '../establishments-list/list'
+	import { CheckboxFilterModule } from '../establishments-list/modules/filters/checkbox-filter'
+	import { RangeFilterModule } from '../establishments-list/modules/filters/range-filter'
+	import { SortModule } from '../establishments-list/modules/sort/sort-module'
+
+	new EstablishmentsList('#list', '.establishment-card', {
+	uuid: '123',
+	api: 'https://api.example.com',
+	modules: {
+		availability: new AvailabilityModuleExample(),
+		filters: [
+			new CheckboxFilterModule('.js-destination-checkbox'),
+			new RangeFilterModule('.js-price-range'),
+		],
+		sort: new SortModule('#sort'),
+	},
+})
+</script>
+
 <Layout>
-	<Welcome />
+	<select name="sort" id="sort">
+		<option value="price">Price</option>
+		<option value="rate">Rate</option>
+	</select>
+
+	<div class="grid">
+		<aside class="filters">
+			<Filters />
+		</aside>
+		<div class="list" id="list">
+			{ESTABLISHMENTS.map((establishment) => (
+				<EstablishmentCard establishment={establishment} />
+			))}
+		</div>
+	</div>
 </Layout>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: 300px 1fr;
+		gap: 2rem;
+	}
+
+	.filters {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	:global(.establishment-card + .establishment-card) {
+		margin-top: 20px;
+	}
+</style>
