@@ -1,14 +1,11 @@
 import { mediator } from '../../mediator/establishments-mediator'
+import { getElement } from '../../utils/get-element'
 
 export class SortModule {
 	private $select: HTMLSelectElement
 
 	constructor(select: string | HTMLSelectElement) {
-		if (typeof select === 'string') {
-			this.$select = document.querySelector(select) as HTMLSelectElement
-		} else {
-			this.$select = select
-		}
+		this.$select = getElement(select)
 		
 		// Configurar listener directamente con el mediator
 		this.$select.addEventListener('change', (ev) => {

@@ -1,12 +1,26 @@
 import { EventEmitter } from '../events/event-emitter'
 import type { Checker } from '../types/checker'
 import type { EstablishmentsEvents } from '../events/event-types'
+import { GenericMap } from '../plugins/map/generic-map'
+import { EstablishmentMarkerFactory } from '../plugins/map/establishment-marker-factory'
+import { EstablishmentAdapter } from '../plugins/map/adapters/establishment-adapter'
+import type { GenericMarkerOptions } from '../plugins/map/generic-marker'
+import type { Establishment } from '../../types/Establishment'
 
 export class EstablishmentsMediator extends EventEmitter {
   private static instance: EstablishmentsMediator
+  private map: GenericMap
+  private markerFactory: EstablishmentMarkerFactory
+  private establishments: Establishment[] = []
 
   private constructor() {
     super()
+    
+    // Crear factory específico para establishments
+    this.markerFactory = new EstablishmentMarkerFactory()
+    
+    // Inyectar factory en el map genérico
+    this.map = new GenericMap('#map', this.markerFactory)
   }
 
   static getInstance(): EstablishmentsMediator {
@@ -39,6 +53,21 @@ export class EstablishmentsMediator extends EventEmitter {
   // Eventos de estado general
   notifyStateChanged(state: any): void {
     this.emit('state:changed', state)
+  }
+
+  // Método para actualizar establecimientos
+  public updateEstablishments(establishments: Establishment[]): void {
+    this.establishments = establishments
+    const mapData = establishments.map(EstablishmentAdapter.toMapData)
+    this.map.updateData(mapData)
+  }
+
+  // Método para actualizar configuración de markers
+  public updateMarkerConfiguration(options: Partial<GenericMarkerOptions>): void {
+    this.markerFactory.updateDefaultOptions(options)
+    // Recrear markers con nueva configuración
+    const mapData = this.establishments.map(EstablishmentAdapter.toMapData)
+    this.map.updateData(mapData)
   }
 
   // Método para obtener estadísticas de uso (útil para debugging)

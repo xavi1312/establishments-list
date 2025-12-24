@@ -1,4 +1,5 @@
-import { FilterModule } from './filter.ts'
+import { getElements } from '../../utils/get-element'
+import { FilterModule } from './filter'
 
 type Options = {
 	type: 'any' | 'every'
@@ -17,13 +18,7 @@ export class CheckboxFilterModule extends FilterModule {
 	) {
 		super()
 
-		if (typeof checkboxes === 'string') {
-			this.$checkboxes = [
-				...document.querySelectorAll(checkboxes),
-			] as HTMLInputElement[]
-		} else {
-			this.$checkboxes = checkboxes
-		}
+		this.$checkboxes = getElements(checkboxes)
 
 		this.options = options
 	}
@@ -40,7 +35,7 @@ export class CheckboxFilterModule extends FilterModule {
 		this.selectedValues = this.selectedValues.toSpliced(index, 1)
 	}
 
-	protected onFilterChange(callback: () => void) {
+	protected filterChangedCallback(callback: () => void) {
 		this.$checkboxes.forEach((checkbox) => {
 			checkbox.addEventListener('change', (event) => {
 				this.handleChange(event)

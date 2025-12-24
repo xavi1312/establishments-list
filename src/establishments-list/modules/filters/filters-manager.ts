@@ -1,25 +1,40 @@
 import { mediator } from '../../mediator/establishments-mediator'
-import { FilterModule } from './filter.ts'
+import { getElement } from '../../utils/get-element'
+import { FilterModule } from './filter'
 
 type Options = {
 	type: 'any' | 'every'
+	applyFiltersButton: HTMLButtonElement | string | null
 }
 
 export class FiltersManager {
 	private filters: FilterModule[] = []
 
-	private options: Options
+	private options: Options = { type: 'every', applyFiltersButton: null }
 
-	constructor(filters: FilterModule[], options: Options = { type: 'every' }) {
+	private applyFiltersButton: HTMLButtonElement | null
+
+	constructor(filters: FilterModule[], options: Partial<Options> = {}) {
 		this.filters = filters
-		this.options = options
+		this.options = {...this.options, ...options}
 		
+		this.applyFiltersButton = options.applyFiltersButton ? getElement(options.applyFiltersButton) : null
+		const applyFiltersOnChange = this.applyFiltersButton === null
+
 		// Configurar listeners directamente con el mediator
 		this.filters.forEach((filter) => {
-			filter.on('filter:changed', () => {
-				mediator.notifyFiltersChanged(this.getRunChecks())
+			filter.attach('filter:changed', () => {
+				if (applyFiltersOnChange) {
+					mediator.notifyFiltersChanged(this.getRunChecks())
+				}
 			})
 		})
+
+		if (!applyFiltersOnChange) {
+			this.applyFiltersButton.addEventListener('click', () => {
+				mediator.notifyFiltersChanged(this.getRunChecks())
+			})
+		}
 	}
 
 	private getChecks() {

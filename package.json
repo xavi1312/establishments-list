@@ -13,9 +13,14 @@
 	},
 	"dependencies": {
 		"astro": "^5.13.0",
+		"leaflet": "^1.9.4",
+		"leaflet-control-geocoder": "^3.3.0",
+		"leaflet-routing-machine": "^3.2.12",
+		"leaflet.markercluster": "^1.5.3",
 		"shufflejs": "^6.1.2"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.2.0"
+		"@biomejs/biome": "2.2.0",
+		"@types/leaflet": "^1.9.20"
 	}
 }

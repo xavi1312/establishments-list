@@ -1,4 +1,5 @@
-import { FilterModule } from './filter.ts'
+import { getElement } from '../../utils/get-element'
+import { FilterModule } from './filter'
 
 export class RangeFilterModule extends FilterModule {
 	private $minInput: HTMLInputElement
@@ -11,18 +12,13 @@ export class RangeFilterModule extends FilterModule {
 	constructor(selector: string | HTMLInputElement) {
 		super()
 
-		let range 
-		if (typeof selector === 'string') {
-			range = document.querySelector(selector) as HTMLInputElement
-		} else {
-			range= selector
-		}
+		const range = getElement(selector)
 
 		this.$minInput = range.querySelector('[name="min-price"]') as HTMLInputElement
 		this.$maxInput = range.querySelector('[name="max-price"]') as HTMLInputElement
 	}
 
-	protected onFilterChange(callback: () => void) {
+	protected filterChangedCallback(callback: () => void) {
 		this.$minInput.addEventListener('change', (ev) => {
 			const target = ev.target as HTMLInputElement
 			this.min = target.value ? Number(target.value) : null

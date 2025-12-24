@@ -1,7 +1,7 @@
 import type { AvailabilityParams } from './availability-service.ts'
-import { AvailabilityService } from './availability-service.ts'
+import { AvailabilityService } from './availability-service'
 
-const DATA = {
+const DATA_ATTRIBUTES = {
 	available: 'data-available',
 	price: 'data-price',
 	bookLink: 'data-book-link',
@@ -19,6 +19,8 @@ export class Establishment {
 
 	private availabilityService: AvailabilityService
 
+	private availabilityData: any = null
+
 	private states = {
 		loading: 'loading',
 	}
@@ -28,9 +30,9 @@ export class Establishment {
 
 		this.availabilityService = availabilityService
 
-		const establishmentId = el.getAttribute(DATA.establishmentId)
-		this.$price = el.querySelector(`[${DATA.price}]`)
-		const $bookLink = el.querySelector(`[${DATA.bookLink}]`)
+		const establishmentId = el.getAttribute(DATA_ATTRIBUTES.establishmentId)
+		this.$price = el.querySelector(`[${DATA_ATTRIBUTES.price}]`)
+		const $bookLink = el.querySelector(`[${DATA_ATTRIBUTES.bookLink}]`)
 
 		try {
 			this.validateConstructorParams(establishmentId, $bookLink)
@@ -46,6 +48,7 @@ export class Establishment {
 		this.availabilityService
 			.getAvailability(this.establishmentId, params)
 			.then((res) => {
+				this.availabilityData = res
 				if (this.$price) {
 					this.updatePrice(res.price)
 				}
@@ -92,11 +95,11 @@ export class Establishment {
 
 	// States
 	private setNotAvailable() {
-		this.$el.setAttribute(DATA.available, 'true')
+		this.$el.setAttribute(DATA_ATTRIBUTES.available, 'true')
 	}
 
 	private removeNotAvailable() {
-		this.$el.setAttribute(DATA.available, 'false')
+		this.$el.setAttribute(DATA_ATTRIBUTES.available, 'false')
 	}
 
 	private setLoading() {

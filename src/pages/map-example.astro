@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { ESTABLISHMENTS } from '../constants/establishments.ts'
+---
+
+<script>
+	import { Map } from '../establishments-list/plugins/map/map'
+	import { ESTABLISHMENTS } from '../constants/establishments.ts'
+	
+	// Importar estilos del mapa
+	import '../assets/map-styles.css'
+	
+	// Inicializar el mapa cuando el DOM esté listo
+	document.addEventListener('DOMContentLoaded', () => {
+		const map = new Map('#map')
+		
+		// Actualizar el mapa con los establecimientos
+		map.updateEstablishments(ESTABLISHMENTS)
+		
+		// Ajustar la vista para mostrar todos los marcadores
+		setTimeout(() => {
+			map.fitBounds()
+		}, 1000)
+		
+		// Ejemplo de filtrado
+		const filterAvailable = document.getElementById('filter-available')
+		if (filterAvailable) {
+			filterAvailable.addEventListener('change', (e) => {
+				const isChecked = (e.target as HTMLInputElement).checked
+				if (isChecked) {
+					const availableEstablishments = ESTABLISHMENTS.filter(est => est.available)
+					map.addFilteredMarkers(availableEstablishments)
+				} else {
+					map.updateEstablishments(ESTABLISHMENTS)
+				}
+			})
+		}
+		
+		// Ejemplo de navegación a ubicación específica
+		const goToMadrid = document.getElementById('go-to-madrid')
+		if (goToMadrid) {
+			goToMadrid.addEventListener('click', () => {
+				map.setView([40.4168, -3.7038], 12)
+			})
+		}
+		
+		const goToBarcelona = document.getElementById('go-to-barcelona')
+		if (goToBarcelona) {
+			goToBarcelona.addEventListener('click', () => {
+				map.setView([41.3851, 2.1734], 12)
+			})
+		}
+	})
+</script>
+
+<Layout>
+	<div class="map-page">
+		<header class="map-header">
+			<h1>Mapa de Establecimientos</h1>
+			<div class="map-controls">
+				<label class="filter-control">
+					<input type="checkbox" id="filter-available">
+					<span>Solo disponibles</span>
+				</label>
+				<button id="go-to-madrid" class="location-btn">Ir a Madrid</button>
+				<button id="go-to-barcelona" class="location-btn">Ir a Barcelona</button>
+			</div>
+		</header>
+		
+		<div class="map-container">
+			<div id="map" class="map-container"></div>
+		</div>
+		
+		<div class="establishments-info">
+			<h2>Información de Establecimientos</h2>
+			<div class="stats">
+				<div class="stat">
+					<span class="stat-number">{ESTABLISHMENTS.length}</span>
+					<span class="stat-label">Total</span>
+				</div>
+				<div class="stat">
+					<span class="stat-number">{ESTABLISHMENTS.filter(est => est.available).length}</span>
+					<span class="stat-label">Disponibles</span>
+				</div>
+				<div class="stat">
+					<span class="stat-number">{ESTABLISHMENTS.filter(est => !est.available).length}</span>
+					<span class="stat-label">No disponibles</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.map-page {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 20px;
+	}
+	
+	.map-header {
+		margin-bottom: 20px;
+	}
+	
+	.map-header h1 {
+		margin: 0 0 15px 0;
+		color: #333;
+		font-size: 28px;
+	}
+	
+	.map-controls {
+		display: flex;
+		gap: 15px;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+	
+	.filter-control {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+	}
+	
+	.filter-control input[type="checkbox"] {
+		width: 18px;
+		height: 18px;
+	}
+	
+	.location-btn {
+		padding: 8px 16px;
+		background: #007bff;
+		color: white;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		font-size: 14px;
+		transition: background-color 0.2s;
+	}
+	
+	.location-btn:hover {
+		background: #0056b3;
+	}
+	
+	.map-container {
+		margin-bottom: 30px;
+	}
+	
+	.establishments-info {
+		background: #f8f9fa;
+		padding: 20px;
+		border-radius: 8px;
+	}
+	
+	.establishments-info h2 {
+		margin: 0 0 15px 0;
+		color: #333;
+		font-size: 20px;
+	}
+	
+	.stats {
+		display: flex;
+		gap: 30px;
+	}
+	
+	.stat {
+		text-align: center;
+	}
+	
+	.stat-number {
+		display: block;
+		font-size: 24px;
+		font-weight: bold;
+		color: #007bff;
+	}
+	
+	.stat-label {
+		font-size: 14px;
+		color: #666;
+	}
+	
+	@media (max-width: 768px) {
+		.map-controls {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		
+		.stats {
+			flex-direction: column;
+			gap: 15px;
+		}
+	}
+</style>

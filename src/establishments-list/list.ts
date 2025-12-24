@@ -1,6 +1,6 @@
 import Shuffle from 'shufflejs'
 import { AvailabilityService } from './availability-service.ts'
-import { Establishment } from './establishment.ts'
+import { type Establishment } from './establishment.ts'
 import { AvailabilityModule } from './modules/availability.ts'
 import { FilterModule } from './modules/filters/filter.ts'
 import { FiltersManager } from './modules/filters/filters-manager.ts'
@@ -13,9 +13,10 @@ interface Options {
 		uuid: string
 		baseUrl: string
 	}
+	Establishment: typeof Establishment
 	modules: {
 		availability: AvailabilityModule
-		filters: FilterModule[]
+		filters: FiltersManager
 		sort: SortModule
 	}
 }
@@ -40,15 +41,15 @@ export class EstablishmentsList {
 			gutterWidth: 50,
 		})
 		const $establishments = [
-			...this.$list.querySelectorAll(establishments),
+			...this.$list.querySelectorAll(establishments) as any,
 		] as HTMLElement[]
-
+		
+		this.options = options
 		const service = new AvailabilityService(options.api.baseUrl, options.api.uuid)
 		this.$establishments = $establishments.map(
-			(establishment) => new Establishment(establishment, service),
+			(establishment) => new this.options.Establishment(establishment, service),
 		)
 
-		this.options = options
 
 		this.initModules()
 	}
@@ -72,9 +73,7 @@ export class EstablishmentsList {
 		})
 	}
 
-	private initFiltersModule() {
-		new FiltersManager(this.options.modules.filters)
-		
+	private initFiltersModule() {		
 		// List escucha al mediator
 		mediator.on('filters:changed', (checker) => {
 			this.filter(checker)
