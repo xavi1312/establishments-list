@@ -83,8 +83,7 @@ export class EstablishmentsList {
 	private filter(runChecker: Checker) {
 		this.shuffle.filter((establishment: HTMLElement) => {
 			const available = establishment.getAttribute('data-available')
-			if (!this.showNotAvailableEstablishments && available === 'false')
-				return false
+			if (!this.showNotAvailableEstablishments && available === 'false') return false
 			return runChecker(establishment)
 		})
 	}

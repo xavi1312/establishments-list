@@ -31,7 +31,7 @@ export class FiltersManager {
 		})
 
 		if (!applyFiltersOnChange) {
-			this.applyFiltersButton.addEventListener('click', () => {
+			this.applyFiltersButton?.addEventListener('click', () => {
 				mediator.notifyFiltersChanged(this.getRunChecks())
 			})
 		}
