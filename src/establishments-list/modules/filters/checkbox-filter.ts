@@ -65,4 +65,12 @@ export class CheckboxFilterModule extends FilterModule {
 	getChecker() {
 		return this.checker.bind(this)
 	}
+
+	clear() {
+		this.selectedValues = []
+
+		this.$checkboxes.forEach((checkbox) => {
+			checkbox.checked = false
+		})
+	}
 }

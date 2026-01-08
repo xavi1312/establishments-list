@@ -15,4 +15,6 @@ export abstract class FilterModule extends CallbackManager {
 	}
 
 	abstract getChecker(): Checker
+
+	abstract clear(): void
 }

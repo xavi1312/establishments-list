@@ -45,4 +45,12 @@ export class RangeFilterModule extends FilterModule {
 	getChecker() {
 		return this.checker.bind(this)
 	}
+
+	clear() {
+		this.min = null
+		this.max = null
+
+		this.$minInput.value = ''
+		this.$maxInput.value = ''
+	}
 }

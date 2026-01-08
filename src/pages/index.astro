@@ -25,7 +25,7 @@ import Filters from '../components/filters/filters.astro'
 			filters: new FiltersManager([
 				new CheckboxFilterModule('.js-destination-checkbox'),
 				new RangeFilterModule('.js-price-range'),
-			]),
+			], { applyFiltersButton: '#apply-filters', clearFiltersButton: '#clear-all-filters' }),
 			sort: new SortModule('#sort'),
 		},
 })
@@ -40,6 +40,8 @@ import Filters from '../components/filters/filters.astro'
 	<div class="grid">
 		<aside class="filters">
 			<Filters />
+			<button id="clear-all-filters">clear all</button>
+			<button id="apply-filters">apply filters</button>
 		</aside>
 		<div class="list" id="list">
 			{ESTABLISHMENTS.map((establishment) => (
