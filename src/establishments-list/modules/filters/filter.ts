@@ -1,7 +1,12 @@
 import type { Checker } from '../../types/checker.ts'
-import { CallbackManager } from '../../utils/callback-manager.ts'
+import { CallbackManager, type EventMap } from '../../utils/callback-manager.ts'
 
-export abstract class FilterModule extends CallbackManager {
+// Definir los tipos de eventos para FilterModule
+type FilterModuleEvents = {
+	onChange: []
+}
+
+export abstract class FilterModule extends CallbackManager<FilterModuleEvents> {
 	constructor() {
 		super()
 	}

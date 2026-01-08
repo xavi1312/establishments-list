@@ -6,8 +6,6 @@ export interface EstablishmentsEvents {
   // Eventos de filtros
   'filters:changed': [checker: Checker]
   
-  // Eventos de disponibilidad
-  'availability:changed': [showNotAvailable: boolean]
   'booking-data:changed': [bookingData: AvailabilityParams]
   
   // Eventos de ordenamiento

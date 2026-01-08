@@ -30,8 +30,6 @@ export class EstablishmentsList {
 
 	private options: Options
 
-	private showNotAvailableEstablishments: boolean = true
-
 	constructor(grid: string, establishments: string, options: Options) {
 		this.$list = document.querySelector(grid) as HTMLElement
 		Shuffle.FILTER_ATTRIBUTE_KEY = 'categories'
@@ -50,7 +48,6 @@ export class EstablishmentsList {
 			(establishment) => new this.options.Establishment(establishment, service),
 		)
 
-
 		this.initModules()
 	}
 
@@ -67,10 +64,6 @@ export class EstablishmentsList {
 				establishment.fetchPrice(bookingData)
 			})
 		})
-
-		mediator.on('availability:changed', (showNotAvailable) => {
-			this.showNotAvailableEstablishments = showNotAvailable
-		})
 	}
 
 	private initFiltersModule() {		
@@ -81,11 +74,7 @@ export class EstablishmentsList {
 	}
 
 	private filter(runChecker: Checker) {
-		this.shuffle.filter((establishment: HTMLElement) => {
-			const available = establishment.getAttribute('data-available')
-			if (!this.showNotAvailableEstablishments && available === 'false') return false
-			return runChecker(establishment)
-		})
+		this.shuffle.filter(runChecker)
 	}
 
 	private initSortModule() {

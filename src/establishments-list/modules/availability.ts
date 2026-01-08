@@ -17,8 +17,4 @@ export class AvailabilityModuleExample extends AvailabilityModule {
 	simulateBookingDataChange(bookingData: AvailabilityParams): void {
 		mediator.notifyBookingDataChanged(bookingData)
 	}
-
-	simulateAvailabilityChange(showNotAvailable: boolean): void {
-		mediator.notifyAvailabilityChanged(showNotAvailable)
-	}
 }

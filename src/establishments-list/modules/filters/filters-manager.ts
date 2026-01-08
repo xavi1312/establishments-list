@@ -6,7 +6,7 @@ type Options = {
 	type: 'any' | 'every'
 	applyFiltersButton: HTMLButtonElement | string | null
 	clearFiltersButton: HTMLButtonElement | string | null
-}
+} 
 
 export class FiltersManager {
 	private filters: FilterModule[] = []

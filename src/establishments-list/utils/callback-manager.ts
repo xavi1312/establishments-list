@@ -1,49 +1,78 @@
-export class CallbackManager {
-  #callbacks: Record<string, Array<(...args: unknown[]) => void>> = {}
+export type EventMap = Record<string, unknown[]>
 
-  #registerCallback(eventType: string, callback: (...args: unknown[]) => void): void {
+// Tipo helper para obtener los argumentos de un evento específico
+type EventArgs<TEvents extends EventMap, TEvent extends keyof TEvents> = TEvents[TEvent]
+
+// Tipo helper para el callback de un evento específico
+type EventCallback<TEvents extends EventMap, TEvent extends keyof TEvents> = (
+  ...args: EventArgs<TEvents, TEvent>
+) => void
+
+export class CallbackManager<TEvents extends EventMap = EventMap> {
+  #callbacks: Partial<{
+    [K in keyof TEvents]: Array<EventCallback<TEvents, K>>
+  }> = {}
+
+  #registerCallback<TEvent extends keyof TEvents>(
+    eventType: TEvent,
+    callback: EventCallback<TEvents, TEvent>
+  ): void {
     if (typeof callback !== 'function') return
 
     if (!this.#callbacks[eventType]) {
       this.#callbacks[eventType] = []
     }
 
-    this.#callbacks[eventType].push(callback)
+    const callbacks = this.#callbacks[eventType] as Array<EventCallback<TEvents, TEvent>>
+    callbacks.push(callback)
   }
 
-  #emit(eventType: string, ...args: unknown[]): void {
-    if (!this.#callbacks[eventType]) return
+  #emit<TEvent extends keyof TEvents>(
+    eventType: TEvent,
+    ...args: EventArgs<TEvents, TEvent>
+  ): void {
+    const callbacks = this.#callbacks[eventType]
+    if (!callbacks) return
 
-    this.#callbacks[eventType].forEach((callback) => {
+    callbacks.forEach((callback) => {
       try {
-        callback.apply(null, args)
+        ;(callback as EventCallback<TEvents, TEvent>)(...args)
       } catch (err) {
         console.error('Error in callback', eventType, err)
       }
     })
   }
 
-  #unregisterCallback(eventType: string, callback: (...args: unknown[]) => void): void {
-    if (!this.#callbacks[eventType]) return
+  #unregisterCallback<TEvent extends keyof TEvents>(
+    eventType: TEvent,
+    callback: EventCallback<TEvents, TEvent>
+  ): void {
+    const callbacks = this.#callbacks[eventType]
+    if (!callbacks) return
 
-    this.#callbacks[eventType] = this.#callbacks[eventType].filter(
-      (cb) => cb !== callback
-    )
+    this.#callbacks[eventType] = callbacks.filter((cb) => cb !== callback) as typeof callbacks
   }
 
-  createCallbackMethod(eventType: string): (callback: (...args: unknown[]) => void) => void {
-    return (callback: (...args: unknown[]) => void) => {
+  createCallbackMethod<TEvent extends keyof TEvents>(
+    eventType: TEvent
+  ): (callback: EventCallback<TEvents, TEvent>) => void {
+    return (callback: EventCallback<TEvents, TEvent>) => {
       this.#registerCallback(eventType, callback)
     }
   }
 
-  createUnregisterMethod(eventType: string): (callback: (...args: unknown[]) => void) => void {
-    return (callback: (...args: unknown[]) => void) => {
+  createUnregisterMethod<TEvent extends keyof TEvents>(
+    eventType: TEvent
+  ): (callback: EventCallback<TEvents, TEvent>) => void {
+    return (callback: EventCallback<TEvents, TEvent>) => {
       this.#unregisterCallback(eventType, callback)
     }
   }
 
-  trigger(eventType: string, ...args: unknown[]): void {
+  trigger<TEvent extends keyof TEvents>(
+    eventType: TEvent,
+    ...args: EventArgs<TEvents, TEvent>
+  ): void {
     this.#emit(eventType, ...args)
   }
 }

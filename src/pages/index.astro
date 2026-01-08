@@ -10,6 +10,7 @@ import Filters from '../components/filters/filters.astro'
 	import { EstablishmentsList } from '../establishments-list/list'
 	import { CheckboxFilterModule } from '../establishments-list/modules/filters/checkbox-filter'
 	import { RangeFilterModule } from '../establishments-list/modules/filters/range-filter'
+	import { NotAvailableFilterModule } from '../establishments-list/modules/filters/no-available-filter'
 	import { SortModule } from '../establishments-list/modules/sort/sort-module'
 	import { Establishment } from '../establishments-list/establishment.ts'
 	import { FiltersManager } from '../establishments-list/modules/filters/filters-manager'
@@ -24,6 +25,7 @@ import Filters from '../components/filters/filters.astro'
 			availability: new AvailabilityModuleExample(),
 			filters: new FiltersManager([
 				new CheckboxFilterModule('.js-destination-checkbox'),
+				new NotAvailableFilterModule('.js-no-available-checkbox'),
 				new RangeFilterModule('.js-price-range'),
 			], { applyFiltersButton: '#apply-filters', clearFiltersButton: '#clear-all-filters' }),
 			sort: new SortModule('#sort'),

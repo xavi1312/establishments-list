@@ -35,11 +35,6 @@ export class EstablishmentsMediator extends EventEmitter {
     this.emit('filters:changed', checker)
   }
 
-  // Eventos de disponibilidad
-  notifyAvailabilityChanged(showNotAvailable: boolean): void {
-    this.emit('availability:changed', showNotAvailable)
-  }
-
   // Eventos de datos de reserva
   notifyBookingDataChanged(bookingData: EstablishmentsEvents['booking-data:changed'][0]): void {
     this.emit('booking-data:changed', bookingData)
