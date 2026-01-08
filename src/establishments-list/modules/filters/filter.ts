@@ -1,14 +1,17 @@
 import type { Checker } from '../../types/checker.ts'
+import { CallbackManager } from '../../utils/callback-manager.ts'
 
-type Events = 'filter:changed'
+export abstract class FilterModule extends CallbackManager {
+	constructor() {
+		super()
+	}
 
-export abstract class FilterModule {
-	protected filterChangedCallback(callback: () => void) {}
+	onChange(callback: () => void): void {
+		this.createCallbackMethod('onChange')(callback)
+	}
 
-	attach(event: Events, callback: () => void): void {
-		if (event === 'filter:changed') {
-			this.filterChangedCallback(callback)
-		}
+	protected triggerFilterChanged(): void {
+		this.trigger('onChange')
 	}
 
 	abstract getChecker(): Checker

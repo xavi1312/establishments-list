@@ -22,13 +22,13 @@ export class FiltersManager {
 		const applyFiltersOnChange = this.applyFiltersButton === null
 
 		// Configurar listeners directamente con el mediator
-		this.filters.forEach((filter) => {
-			filter.attach('filter:changed', () => {
-				if (applyFiltersOnChange) {
+		if (applyFiltersOnChange) {
+			this.filters.forEach((filter) => {
+				filter.onChange(() => {
 					mediator.notifyFiltersChanged(this.getRunChecks())
-				}
+				})
 			})
-		})
+		}
 
 		if (!applyFiltersOnChange) {
 			this.applyFiltersButton?.addEventListener('click', () => {

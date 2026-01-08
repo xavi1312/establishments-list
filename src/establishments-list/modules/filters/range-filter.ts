@@ -16,18 +16,20 @@ export class RangeFilterModule extends FilterModule {
 
 		this.$minInput = range.querySelector('[name="min-price"]') as HTMLInputElement
 		this.$maxInput = range.querySelector('[name="max-price"]') as HTMLInputElement
+
+		this.setupEventListeners()
 	}
 
-	protected filterChangedCallback(callback: () => void) {
+	private setupEventListeners() {
 		this.$minInput.addEventListener('change', (ev) => {
 			const target = ev.target as HTMLInputElement
 			this.min = target.value ? Number(target.value) : null
-			callback()
+			this.triggerFilterChanged()
 		})
 		this.$maxInput.addEventListener('change', (ev) => {
 			const target = ev.target as HTMLInputElement
 			this.max = target.value ? Number(target.value) : null
-			callback()
+			this.triggerFilterChanged()
 		})
 	}
 

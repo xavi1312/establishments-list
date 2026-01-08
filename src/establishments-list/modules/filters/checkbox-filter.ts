@@ -18,9 +18,11 @@ export class CheckboxFilterModule extends FilterModule {
 	) {
 		super()
 
-		this.$checkboxes = getElements(checkboxes)
+		this.$checkboxes = getElements(checkboxes) ?? []
 
 		this.options = options
+
+		this.setupEventListeners()
 	}
 
 	private handleChange(event: Event) {
@@ -35,11 +37,11 @@ export class CheckboxFilterModule extends FilterModule {
 		this.selectedValues = this.selectedValues.toSpliced(index, 1)
 	}
 
-	protected filterChangedCallback(callback: () => void) {
+	private setupEventListeners() {
 		this.$checkboxes.forEach((checkbox) => {
 			checkbox.addEventListener('change', (event) => {
 				this.handleChange(event)
-				callback()
+				this.triggerFilterChanged()
 			})
 		})
 	}
